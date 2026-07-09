@@ -2,167 +2,236 @@
 {% load widget_tweaks %}
 {% block content %}
 
+<style type="text/css">
+  /* --- Local Context Variables Engine --- */
+  :root {
+    --card-bg: rgba(15, 23, 42, 0.55);
+    --card-border: rgba(255, 255, 255, 0.06);
+    --accent-blue: #38bdf8;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-rose: #f43f5e;
+  }
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-    <link href="http://netdna.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
-    <style type="text/css">
-      a:link {
-        text-decoration: none;
-      }
-  
-      .order-card {
-        color: rgb(255, 255, 255);
-      }
-  
-      .bg-c-blue {
-        background: #04868f;
-      }
-  
-      .bg-c-green {
-        background:#4C51BF;
-      }
-  
-      .bg-c-yellow {
-        background: #F56565;
-      }
-  
-      .bg-c-pink {
-        background: #663a30;
-      }
-  
-  
-      .card {
-        
-        -webkit-box-shadow: 0 1px 2.94px 0.06px rgba(4, 26, 55, 0.16);
-        box-shadow: 0 1px 2.94px 0.06px rgba(4, 26, 55, 0.16);
-        border: 1px solid black;
-        margin-bottom: 30px;
-        -webkit-transition: all 0.3s ease-in-out;
-        transition: all 0.3s ease-in-out;
-      }
-  
-      .card .card-block {
-        padding: 25px;
-      }
-  
-      .order-card i {
-        font-size: 26px;
-      }
-  
-      .f-left {
-        float: left;
-      }
-  
-      .f-right {
-        float: right;
-      }
-      header {
-      left: 0px;
-      right: 0px;
-    }
-    </style>
-  </head>
+  /* Structural Animation Layer */
+  .policy-panel-wrapper {
+    padding: 20px 15px;
+    animation: layoutFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
 
+  /* Matrix Section Titles */
+  .matrix-section-title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
 
-  <div class="container">
+  .matrix-section-title::after {
+    content: '';
+    flex-grow: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.05);
+  }
 
-    <div class="row">
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-green order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"> <a href="admin-view-policy" style="text-decoration: none;color:white;">View Policy</a> </h6>
-            <h2 class="text-right"><i class="fas fa-eye f-left"></i></h2>       
+  /* Premium Glassmorphic Navigation Card Anchor Links */
+  .premium-portal-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 20px;
+    text-decoration: none !important;
+    display: block;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .premium-portal-card .card-block-custom {
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+
+  .premium-portal-card .card-info-pane h6 {
+    color: #94a3b8;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+    transition: color 0.2s ease;
+  }
+
+  .premium-portal-card .card-info-pane .metric-count {
+    color: #ffffff;
+    font-size: 1.75rem;
+    font-weight: 800;
+    font-family: monospace;
+    margin: 0;
+  }
+
+  .premium-portal-card .icon-panel-vector {
+    font-size: 2.2rem;
+    opacity: 0.2;
+    transition: all 0.3s ease;
+  }
+
+  /* --- Context Hover Logic Pipelines --- */
+  .chan-blue:hover { border-color: rgba(56, 189, 248, 0.4); box-shadow: 0 15px 35px rgba(56, 189, 248, 0.12); transform: translateY(-4px); }
+  .chan-blue:hover .icon-panel-vector { color: var(--accent-blue); opacity: 0.7; transform: scale(1.08); }
+  .chan-blue:hover h6 { color: #ffffff; }
+
+  .chan-emerald:hover { border-color: rgba(16, 185, 129, 0.4); box-shadow: 0 15px 35px rgba(16, 185, 129, 0.12); transform: translateY(-4px); }
+  .chan-emerald:hover .icon-panel-vector { color: var(--accent-emerald); opacity: 0.7; transform: scale(1.08); }
+  .chan-emerald:hover h6 { color: #ffffff; }
+
+  .chan-amber:hover { border-color: rgba(245, 158, 11, 0.4); box-shadow: 0 15px 35px rgba(245, 158, 11, 0.12); transform: translateY(-4px); }
+  .chan-amber:hover .icon-panel-vector { color: var(--accent-amber); opacity: 0.7; transform: scale(1.08); }
+  .chan-amber:hover h6 { color: #ffffff; }
+
+  .chan-rose:hover { border-color: rgba(244, 63, 94, 0.4); box-shadow: 0 15px 35px rgba(244, 63, 94, 0.12); transform: translateY(-4px); }
+  .chan-rose:hover .icon-panel-vector { color: var(--accent-rose); opacity: 0.7; transform: scale(1.08); }
+  .chan-rose:hover h6 { color: #ffffff; }
+
+  @keyframes layoutFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="container policy-panel-wrapper">
+
+  <!-- ================= SECTION 1: SYSTEM CONTROLLERS ================= -->
+  <div class="matrix-section-title">
+    <i class="fa-solid fa-sliders"></i> Policy Engine Configuration Pipeline
+  </div>
+  
+  <div class="row g-4 mb-5">
+    
+    <!-- View Router Controller Anchor Link -->
+    <div class="col-xl-3 col-md-6">
+      <a href="/admin-view-policy" class="premium-portal-card chan-blue">
+        <div class="card-block-custom">
+          <div class="card-info-pane">
+            <h6>View Policies</h6>
+            <span style="color: var(--accent-blue); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Inspect Matrix</span>
           </div>
+          <i class="fa-solid fa-folder-open icon-panel-vector"></i>
         </div>
-      </div>
-  
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-green order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"><a href="admin-add-policy" style="text-decoration: none;color:white;">Add policy</a> </h6>
-            <h2 class="text-right"><i class="fas fa-plus f-left"></i></h2>    
-          </div>
-        </div>
-      </div>
-  
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-green order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"><a href="admin-update-policy" style="text-decoration: none;color:white;">Update Policy</a> </h6>
-            <h2 class="text-right"><i class="fas fa-edit f-left"></i></h2>    
-          </div>
-        </div>
-      </div>
-
-            <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-green order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"><a href="admin-delete-policy" style="text-decoration: none;color:white;">Delete Policy</a> </h6>
-            <h2 class="text-right"><i class="fas fa-trash f-left"></i></h2>    
-          </div>
-        </div>
-      </div>
-     
-  
-     
+      </a>
     </div>
 
-    <div class="row">
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-green order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"> <a href="admin-view-policy-holder" style="text-decoration: none;color:white;">Total Applied Policy Holder</a> </h6>
-            <h2 class="text-right"><i class="fas fa-user-cog f-left"></i><span>{{total_policy_holder}}</span></h2>
-            
+    <!-- Add Router Controller Anchor Link -->
+    <div class="col-xl-3 col-md-6">
+      <a href="/admin-add-policy" class="premium-portal-card chan-emerald">
+        <div class="card-block-custom">
+          <div class="card-info-pane">
+            <h6>Add Policy</h6>
+            <span style="color: var(--accent-emerald); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Append Record</span>
           </div>
+          <i class="fa-solid fa-circle-plus icon-panel-vector"></i>
         </div>
-      </div>
-  
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-green order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"><a href="admin-view-approved-policy-holder" style="text-decoration: none;color:white;">Approved Policy Holder</a> </h6>
-            <h2 class="text-right"><i class="fas fa-user-check f-left"></i><span>{{approved_policy_holder}}</span></h2>
-            
-          </div>
-        </div>
-      </div>
-  
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-green order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"><a href="admin-view-disapproved-policy-holder" style="text-decoration: none;color:white;">Disapproved Policy Holder</a></h6>
-           <h2 class="text-right"><i class="fas fa-user-times f-left"></i><span>{{disapproved_policy_holder}}</span></h2>
-            
-          </div>
-        </div>
-      </div>
-  
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-green order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"><a href="admin-view-waiting-policy-holder" style="text-decoration: none;color:white;">Policy Holder Waiting For Approval</a></h6>
-            <h2 class="text-right"><i class="fas fa-user-clock f-left"></i><span>{{waiting_policy_holder}}</span></h2>
-            
-          </div>
-        </div>
-      </div>
-
-      
+      </a>
     </div>
+
+    <!-- Update Router Controller Anchor Link -->
+    <div class="col-xl-3 col-md-6">
+      <a href="/admin-update-policy" class="premium-portal-card chan-amber">
+        <div class="card-block-custom">
+          <div class="card-info-pane">
+            <h6>Update Policy</h6>
+            <span style="color: var(--accent-amber); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Modify Variables</span>
+          </div>
+          <i class="fa-solid fa-file-pen icon-panel-vector"></i>
+        </div>
+      </a>
+    </div>
+
+    <!-- Delete Router Controller Anchor Link -->
+    <div class="col-xl-3 col-md-6">
+      <a href="/admin-delete-policy" class="premium-portal-card chan-rose">
+        <div class="card-block-custom">
+          <div class="card-info-pane">
+            <h6>Delete Policy</h6>
+            <span style="color: var(--accent-rose); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Purge Engine</span>
+          </div>
+          <i class="fa-solid fa-trash-can icon-panel-vector"></i>
+        </div>
+      </a>
+    </div>
+
   </div>
 
+  <!-- ================= SECTION 2: HOLDER DATA MONITOR ================= -->
+  <div class="matrix-section-title">
+    <i class="fa-solid fa-chart-bar"></i> Policy Holder Telemetry & Audit Stream
+  </div>
 
-<br><br><br><br><br><br><br><br><br><br>
+  <div class="row g-4">
+    
+    <!-- Telemetry Tracker: Total Applied -->
+    <div class="col-xl-3 col-md-6">
+      <a href="/admin-view-policy-holder" class="premium-portal-card chan-blue">
+        <div class="card-block-custom">
+          <div class="card-info-pane">
+            <h6>Total Applied Holders</h6>
+            <p class="metric-count">{{ total_policy_holder }}</p>
+          </div>
+          <i class="fa-solid fa-users-gear icon-panel-vector"></i>
+        </div>
+      </a>
+    </div>
 
-<script src="http://netdna.bootstrapcdn.com/bootstrap/4.0.0-beta/js/bootstrap.min.js"></script>
+    <!-- Telemetry Tracker: Approved -->
+    <div class="col-xl-3 col-md-6">
+      <a href="/admin-view-approved-policy-holder" class="premium-portal-card chan-emerald">
+        <div class="card-block-custom">
+          <div class="card-info-pane">
+            <h6>Approved Holders</h6>
+            <p class="metric-count">{{ approved_policy_holder }}</p>
+          </div>
+          <i class="fa-solid fa-user-check icon-panel-vector"></i>
+        </div>
+      </a>
+    </div>
 
+    <!-- Telemetry Tracker: Disapproved -->
+    <div class="col-xl-3 col-md-6">
+      <a href="/admin-view-disapproved-policy-holder" class="premium-portal-card chan-rose">
+        <div class="card-block-custom">
+          <div class="card-info-pane">
+            <h6>Disapproved Holders</h6>
+            <p class="metric-count">{{ disapproved_policy_holder }}</p>
+          </div>
+          <i class="fa-solid fa-user-xmark icon-panel-vector"></i>
+        </div>
+      </a>
+    </div>
+
+    <!-- Telemetry Tracker: Waiting/Pending Approval -->
+    <div class="col-xl-3 col-md-6">
+      <a href="/admin-view-waiting-policy-holder" class="premium-portal-card chan-amber">
+        <div class="card-block-custom">
+          <div class="card-info-pane">
+            <h6>Awaiting Approval</h6>
+            <p class="metric-count">{{ waiting_policy_holder }}</p>
+          </div>
+          <i class="fa-solid fa-user-clock icon-panel-vector"></i>
+        </div>
+      </a>
+    </div>
+
+  </div>
+
+</div>
 
 {% endblock content %}

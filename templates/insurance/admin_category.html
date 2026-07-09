@@ -2,122 +2,217 @@
 {% load widget_tweaks %}
 {% block content %}
 
+<style>
+  /* --- Local Context Variables Engine --- */
+  :root {
+    --glass-bg: rgba(15, 23, 42, 0.55);
+    --card-border: rgba(255, 255, 255, 0.06);
+    --text-glow: rgba(255, 255, 255, 0.85);
+  }
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-    <link href="http://netdna.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet">
-    <style type="text/css">
-      a:link {
-        text-decoration: none;
-      }
-  
-      .order-card {
-        color: rgb(255, 255, 255);
-      }
-  
-      .bg-c-blue {
-        background: #04868f;
-      }
-  
-      .bg-c-green {
-        background:#4C51BF;
-      }
-  
-      .bg-c-yellow {
-        background: #F56565;
-      }
-  
-      .bg-c-pink {
-        background: #663a30;
-      }
-  
-  
-      .card {
-        
-        -webkit-box-shadow: 0 1px 2.94px 0.06px rgba(4, 26, 55, 0.16);
-        box-shadow: 0 1px 2.94px 0.06px rgba(4, 26, 55, 0.16);
-        border: 1px solid black;
-        margin-bottom: 30px;
-        -webkit-transition: all 0.3s ease-in-out;
-        transition: all 0.3s ease-in-out;
-      }
-  
-      .card .card-block {
-        padding: 25px;
-      }
-  
-      .order-card i {
-        font-size: 26px;
-      }
-  
-      .f-left {
-        float: left;
-      }
-  
-      .f-right {
-        float: right;
-      }
-      header {
-      left: 0px;
-      right: 0px;
-    }
-    </style>
-  </head>
+  /* Structural Viewport Wrapper Override */
+  .category-dashboard-container {
+    padding: 20px 15px;
+    animation: dashboardEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
 
+  /* High-End Matrix Header Block */
+  .dashboard-header-premium {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.15) 0%, rgba(99, 102, 241, 0.03) 100%);
+    border: 1px solid rgba(37, 99, 235, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #ffffff;
+    padding: 35px 40px;
+    border-radius: 24px;
+    margin-bottom: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
 
-  <div class="container">
-    <div class="row">
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-green order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"> <a href="admin-view-category" style="text-decoration: none;color:white;">view Category</a> </h6>
-            <h2 class="text-right"><i class="fas fa-eye f-left"></i></h2>       
-          </div>
-        </div>
-      </div>
-  
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-green order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"><a href="admin-add-category" style="text-decoration: none;color:white;">Add Category</a> </h6>
-            <h2 class="text-right"><i class="fas fa-plus f-left"></i></h2>    
-          </div>
-        </div>
-      </div>
-  
-      <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-green order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"><a href="admin-update-category" style="text-decoration: none;color:white;">Update Category</a> </h6>
-            <h2 class="text-right"><i class="fas fa-edit f-left"></i></h2>    
-          </div>
-        </div>
-      </div>
+  .dashboard-header-premium h2 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 
-            <div class="col-md-4 col-xl-3">
-        <div class="card bg-c-green order-card">
-          <div class="card-block">
-            <h6 class="m-b-20"><a href="admin-delete-category" style="text-decoration: none;color:white;">Delete Category</a> </h6>
-            <h2 class="text-right"><i class="fas fa-trash f-left"></i></h2>    
-          </div>
-        </div>
-      </div>
-     
-  
-     
-    </div>
+  .dashboard-header-premium p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  /* Glassmorphic Cyber Action Controller Cards */
+  .action-card-premium {
+    background: var(--glass-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 22px;
+    overflow: hidden;
+    color: #ffffff;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .action-card-premium .card-body {
+    padding: 35px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Translucent Vector Accent Underlays */
+  .action-card-premium .vector-icon-overlay {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-size: 3.5rem;
+    opacity: 0.08;
+    transition: all 0.3s ease;
+    z-index: 1;
+  }
+
+  .action-card-premium h4 {
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+
+  .action-card-premium p {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 35px;
+  }
+
+  /* Adaptive Micro-Interactive Buttons Matrix */
+  .action-card-premium .btn-vector-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+    text-decoration: none !important;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    transition: all 0.2s ease;
+  }
+
+  /* --- Context Color Pipeline Channels (Glow Accents) --- */
+  .glow-view:hover {
+    border-color: rgba(56, 189, 248, 0.4);
+    box-shadow: 0 20px 40px rgba(56, 189, 248, 0.1);
+  }
+  .glow-view:hover .vector-icon-overlay { color: #38bdf8; opacity: 0.15; }
+  .glow-view .btn-vector-trigger:hover { background: #38bdf8; color: #060913; box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4); }
+
+  .glow-add:hover {
+    border-color: rgba(16, 185, 129, 0.4);
+    box-shadow: 0 20px 40px rgba(16, 185, 129, 0.1);
+  }
+  .glow-add:hover .vector-icon-overlay { color: #10b981; opacity: 0.15; }
+  .glow-add .btn-vector-trigger:hover { background: #10b981; color: #060913; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }
+
+  .glow-update:hover {
+    border-color: rgba(245, 158, 11, 0.4);
+    box-shadow: 0 20px 40px rgba(245, 158, 11, 0.1);
+  }
+  .glow-update:hover .vector-icon-overlay { color: #f59e0b; opacity: 0.15; }
+  .glow-update .btn-vector-trigger:hover { background: #f59e0b; color: #060913; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4); }
+
+  .glow-delete:hover {
+    border-color: rgba(239, 68, 68, 0.4);
+    box-shadow: 0 20px 40px rgba(239, 68, 68, 0.1);
+  }
+  .glow-delete:hover .vector-icon-overlay { color: #ef4444; opacity: 0.15; }
+  .glow-delete .btn-vector-trigger:hover { background: #ef4444; color: #ffffff; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4); }
+
+  @keyframes dashboardEntrance {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="container category-dashboard-container">
+
+  <!-- Main System Action Frame Context Header -->
+  <div class="dashboard-header-premium">
+    <h2>Category Management</h2>
+    <p>Configure, audit, and append structural insurance ledger sectors.</p>
   </div>
 
+  <!-- Operational Grid Controller Channels -->
+  <div class="row g-4">
 
-<br><br><br><br><br><br><br><br><br><br>
+    <!-- Card Pipeline Vector Node: View -->
+    <div class="col-xl-3 col-md-6">
+      <div class="action-card-premium glow-view">
+        <div class="card-body">
+          <i class="fa-solid fa-folder-open vector-icon-overlay"></i>
+          <h4>View Categories</h4>
+          <p>Browse and explore all parameters currently assigned to system clusters.</p>
+          <a href="/admin-view-category" class="btn-vector-trigger">
+            <span>Explore Indexes</span> <i class="fa-solid fa-arrow-right-long"></i>
+          </a>
+        </div>
+      </div>
+    </div>
 
-<script src="http://netdna.bootstrapcdn.com/bootstrap/4.0.0-beta/js/bootstrap.min.js"></script>
+    <!-- Card Pipeline Vector Node: Add -->
+    <div class="col-xl-3 col-md-6">
+      <div class="action-card-premium glow-add">
+        <div class="card-body">
+          <i class="fa-solid fa-folder-plus vector-icon-overlay"></i>
+          <h4>Add Category</h4>
+          <p>Initialize a pristine classification vector inside the storage ledger.</p>
+          <a href="/admin-add-category" class="btn-vector-trigger">
+            <span>Initialize New</span> <i class="fa-solid fa-plus"></i>
+          </a>
+        </div>
+      </div>
+    </div>
 
+    <!-- Card Pipeline Vector Node: Update -->
+    <div class="col-xl-3 col-md-6">
+      <div class="action-card-premium glow-update">
+        <div class="card-body">
+          <i class="fa-solid fa-folder-gear vector-icon-overlay"></i>
+          <h4>Update Category</h4>
+          <p>Modify nomenclature, configuration variables, or descriptive structures.</p>
+          <a href="/admin-update-category" class="btn-vector-trigger">
+            <span>Modify Vector</span> <i class="fa-solid fa-pen-to-square"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Pipeline Vector Node: Delete -->
+    <div class="col-xl-3 col-md-6">
+      <div class="action-card-premium glow-delete">
+        <div class="card-body">
+          <i class="fa-solid fa-folder-minus vector-icon-overlay"></i>
+          <h4>Delete Category</h4>
+          <p>Purge absolute database configuration references safely from the system.</p>
+          <a href="/admin-delete-category" class="btn-vector-trigger">
+            <span>Purge Record</span> <i class="fa-solid fa-trash-can"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
 
 {% endblock content %}
