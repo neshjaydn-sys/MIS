@@ -1,0 +1,181 @@
+{% extends 'insurance/adminbase.html' %}
+{% load widget_tweaks %}
+{% block content %}
+
+<head>
+  <!-- Modern Vector Icons Pack -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style media="screen">
+    /* Prevent sidebar structural overlap layout bleed */
+    .form-wrapper-container {
+      margin-top: 40px;
+      margin-bottom: 60px;
+      animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Centralized Glass Card structure */
+    .form-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 45px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .form-card h3 {
+      color: #ffffff;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .form-card h3 span {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .form-subtitle {
+      color: #64748b;
+      font-size: 0.95rem;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    /* Input Field Label Structure */
+    .form-card label {
+      color: #94a3b8;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* Modern Text Field Controls & Inputs Overrides */
+    .form-card input[type=text], 
+    .form-card input[type=number], 
+    .form-card input[type=password], 
+    .form-card textarea,
+    .form-card .form-control {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.4) !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 12px !important;
+      padding: 12px 18px !important;
+      color: #ffffff !important;
+      font-size: 0.95rem !important;
+      margin-bottom: 24px !important;
+      box-sizing: border-box;
+      transition: all 0.3s ease !important;
+    }
+
+    /* Dynamic Flashy Focus Glow */
+    .form-card input:focus, 
+    .form-card textarea:focus,
+    .form-card .form-control:focus {
+      outline: none !important;
+      border-color: #0ea5e9 !important;
+      box-shadow: 0 0 15px rgba(14, 165, 233, 0.25) !important;
+      background: rgba(15, 23, 42, 0.6) !important;
+    }
+
+    /* Custom Input File Upload Wrapper styling overrides */
+    .form-card input[type=file] {
+      padding: 8px 12px !important;
+      background: rgba(255, 255, 255, 0.02) !important;
+    }
+
+    /* Premium Submission Action Button */
+    .btn-submit-flashy {
+      width: 100%;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(14, 165, 233, 0.3);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-submit-flashy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(14, 165, 233, 0.5);
+    }
+
+    .btn-submit-flashy:active {
+      transform: translateY(0);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<div class="container form-wrapper-container">
+  <div class="form-card">
+    
+    <h3>Update <span>Customer Profile</span></h3>
+    <p class="form-subtitle">Modify the fields below to update account permissions and details within the system.</p>
+
+    <form method="post" autocomplete="off" enctype="multipart/form-data">
+      {% csrf_token %}
+      
+      <div class="row">
+        <div class="col-md-6">
+          <label for="first_name"><i class="fa-solid fa-user fa-xs mr-1"></i> First Name</label>
+          {% render_field userForm.first_name class="form-control" placeholder="John" %}
+        </div>
+        <div class="col-md-6">
+          <label for="last_name">Last Name</label>
+          {% render_field userForm.last_name class="form-control" placeholder="Doe" %}
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <label for="mobile"><i class="fa-solid fa-phone fa-xs mr-1"></i> Mobile Number</label>
+          {% render_field customerForm.mobile class="form-control" placeholder="+1 (555) 000-0000" %}
+        </div>
+        <div class="col-md-6">
+          <label for="username"><i class="fa-solid fa-user-tag fa-xs mr-1"></i> Account Username</label>
+          {% render_field userForm.username class="form-control" placeholder="username123" %}
+        </div>
+      </div>
+
+      <label for="address"><i class="fa-solid fa-map-location-dot fa-xs mr-1"></i> Physical Address</label>
+      {% render_field customerForm.address class="form-control" placeholder="123 Protection Street, Avenue Suite" %}
+
+      <label for="password"><i class="fa-solid fa-lock fa-xs mr-1"></i> Password Override</label>
+      {% render_field userForm.password class="form-control" placeholder="Leave blank or enter a new secure password" %}
+
+      <label for="profile_pic"><i class="fa-solid fa-image fa-xs mr-1"></i> Update Profile Avatar</label>
+      {% render_field customerForm.profile_pic class="form-control" %}
+
+      <button type="submit" class="btn-submit-flashy">
+        <i class="fa-solid fa-cloud-arrow-up"></i> Save Updates
+      </button>
+    </form>
+
+  </div>
+</div>
+
+{% endblock content %}

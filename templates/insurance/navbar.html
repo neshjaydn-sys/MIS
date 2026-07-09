@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Modernized Bootstrap 4 Bundle & Styling Essentials -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+  <style type="text/css">
+    /* Premium frosted-glass navbar configuration */
+    .custom-navbar {
+      background: rgba(11, 15, 25, 0.8) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px 24px;
+      transition: all 0.3s ease;
+    }
+
+    /* Brand Logo Typography Styling */
+    .navbar-brand-custom {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: #ffffff !important;
+      text-decoration: none !important;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-brand-custom span {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Link layouts & smooth interactive hover mechanics */
+    .custom-navbar .nav-link {
+      color: #94a3b8 !important;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 8px 16px !important;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .custom-navbar .nav-link:hover {
+      color: #ffffff !important;
+    }
+
+    /* Flashy button style for customer access path */
+    .nav-btn-highlight {
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      color: #0ea5e9 !important;
+      border-radius: 8px;
+      margin-left: 8px;
+    }
+
+    .nav-btn-highlight:hover {
+      background: #0ea5e9 !important;
+      color: #ffffff !important;
+      border-color: #0ea5e9;
+    }
+
+    /* Toggler Button Adjustments */
+    .navbar-toggler {
+      border: none;
+      padding: 4px;
+    }
+    
+    .navbar-toggler:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    /* Generates breathing space underneath fixed navigation wrapper */
+    body {
+      padding-top: 75px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-md navbar-dark fixed-top custom-navbar">
+    <div class="container-fluid">
+      
+      <!-- Brand Logo Header Link -->
+      <a class="navbar-brand-custom" href="/">
+        <i class="fa-solid fa-cubes-stacked" style="color: #0ea5e9;"></i> 
+        IMS<span>.</span>
+      </a>  
+
+      <!-- Mobile Toggle Controller -->
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Structural Link Sections -->
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        
+        <!-- Left Side Action Items -->
+        <div class="navbar-nav mr-auto">
+          <a href="/adminlogin" class="nav-item nav-link"><i class="fa-solid fa-user-gear"></i> Admin</a>
+          <a href="/customer/customerclick" class="nav-item nav-link nav-btn-highlight"><i class="fa-solid fa-users"></i> Customer Portal</a>
+        </div>
+
+        <!-- Right Side Nav Items -->
+        <div class="navbar-nav ml-auto">
+          <a href="/aboutus" class="nav-item nav-link">About Us</a>
+          <a href="/contactus" class="nav-item nav-link">Contact Us</a>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+</body>
+</html>

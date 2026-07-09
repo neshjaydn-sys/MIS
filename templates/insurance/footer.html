@@ -1,0 +1,143 @@
+<!-- Modernized Global System Footer Layout -->
+<footer class="system-footer-base">
+  <div class="container">
+    
+    <!-- Top Decorative Gradient Divider Line -->
+    <div class="footer-glow-divider"></div>
+    
+    <div class="row align-items-center py-4 text-center text-md-start">
+      
+      <!-- Identity & Copyright Vectors -->
+      <div class="col-md-6 mb-3 mb-md-0">
+        <p class="copyright-text mb-0">
+          <i class="fa-solid fa-shield-halved text-gradient-cyan me-2"></i>
+          &copy; {% now "Y" %} <span class="fw-bold text-white">SecureShield</span> Portal Systems. All rights reserved.
+        </p>
+      </div>
+
+      <!-- System Connectivity & Quick Navigation Targets -->
+      <div class="col-md-6 text-center text-md-end">
+        <div class="footer-links-wrapper">
+          <a href="/" class="footer-nav-link"><i class="fa-solid fa-house fa-xs me-1"></i> Home</a>
+          <a href="/aboutus" class="footer-nav-link"><i class="fa-solid fa-circle-info fa-xs me-1"></i> About Us</a>
+          <a href="/contactus" class="footer-nav-link"><i class="fa-solid fa-envelope fa-xs me-1"></i> Feedback</a>
+          <span class="system-status-indicator">
+            <span class="status-pulse-dot"></span> Core Online
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* --- Global Footer Styling Engine --- */
+  .system-footer-base {
+    background: rgba(11, 15, 25, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    width: 100%;
+    margin-top: auto; /* Forces footer to sit at the absolute baseline of short templates */
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Decorative Ambient Micro Line */
+  .footer-glow-divider {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, 
+      rgba(255, 255, 255, 0) 0%, 
+      rgba(56, 189, 248, 0.2) 25%, 
+      rgba(99, 102, 241, 0.2) 75%, 
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+
+  .copyright-text {
+    color: #64748b;
+    font-size: 0.9rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* Gradient Accent Highlighter Helper */
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+  }
+
+  /* Structural Connectivity Group */
+  .footer-links-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .footer-nav-link {
+    color: #94a3b8 !important;
+    text-decoration: none !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .footer-nav-link:hover {
+    color: #ffffff !important;
+    transform: translateY(-1px);
+  }
+
+  /* Platform Telemetry Status Badge */
+  .system-status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* CSS Status Pulse Effect */
+  .status-pulse-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: pulseTelemetry 2s infinite;
+  }
+
+  @keyframes pulseTelemetry {
+    0% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    70% {
+      transform: scale(1);
+      box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+    }
+    100% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+  }
+
+  /* Mobile Orientation Overrides */
+  @media (max-width: 767.98px) {
+    .footer-links-wrapper {
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 8px;
+    }
+  }
+</style>

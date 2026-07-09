@@ -1,0 +1,184 @@
+{% extends 'customer/customerbase.html' %}
+{% block content %}
+{% load static %}
+
+<head>
+  <!-- Google Fonts for Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style media="screen">
+    /* Core Layout Setup */
+    .history-container {
+      font-family: 'Inter', sans-serif;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Modern Rounded Panel Card */
+    .table-card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -1px rgb(0 0 0 / 0.02);
+      overflow: hidden;
+    }
+
+    .card-header-custom {
+      background-color: #ffffff;
+      padding: 24px 32px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .card-header-custom h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .card-header-custom p {
+      font-size: 0.875rem;
+      color: #64748b;
+      margin: 4px 0 0 0;
+    }
+
+    /* Fluid Modern Grid Table */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .modern-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .modern-table th {
+      background-color: #f8fafc;
+      padding: 16px 32px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .modern-table td {
+      padding: 20px 32px;
+      font-size: 0.95rem;
+      color: #334155;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    .modern-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .modern-table tbody tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    /* Content Typography Settings */
+    .question-text {
+      font-weight: 500;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    .comment-text {
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .date-text {
+      color: #64748b;
+      white-space: nowrap;
+    }
+
+    /* System Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 9999px;
+    }
+
+    .badge-pending {
+      background-color: #f1f5f9;
+      color: #64748b;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    /* Empty state view block */
+    .empty-state {
+      padding: 50px 32px;
+      text-align: center;
+      color: #64748b;
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+
+<div class="history-container">
+  <div class="table-card">
+    
+    <div class="card-header-custom">
+      <h3>Question & Support History</h3>
+      <p>Track answers and feedback provided by our support administrators.</p>
+    </div>
+
+    <div class="table-responsive">
+      <table class="modern-table">
+        <thead>
+          <tr>
+            <th style="width: 80px;">S No.</th>
+            <th style="width: 40%;">Question</th>
+            <th style="width: 40%;">Admin Comment</th>
+            <th>Asked Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in questions %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><div class="question-text">{{ t.description }}</div></td>
+            <td>
+              {% if t.admin_comment %}
+                <div class="comment-text">{{ t.admin_comment }}</div>
+              {% else %}
+                <span class="badge badge-pending">Pending Response...</span>
+              {% endif %}
+            </td>
+            <td><span class="date-text">{{ t.asked_date|date:"M d, Y" }}</span></td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4" class="empty-state">
+              <i class="fas fa-comments-alt" style="display: block; margin: 0 auto 12px;"></i>
+              <p>You haven't submitted any questions yet.</p>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+{% endblock content %}

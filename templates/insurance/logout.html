@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logged Out | Insurance Management System</title>
+
+  <!-- Google Fonts & Vector Elements -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Automated 5-Second Safe Redirect Controller -->
+  <meta http-equiv="refresh" content="5;url=/">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b0f19; /* Standardized Dark Theme Canvas */
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+    }
+
+    /* Centralized Alignment Frame Container */
+    .logout-wrapper {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    /* Premium Frosted Glass Layout Pane */
+    .logout-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 50px 40px;
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      animation: zoomInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Styled Vector Shield Glow Area instead of a static layout image banner */
+    .logout-icon-glow {
+      width: 80px;
+      height: 80px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.25rem;
+      color: #ef4444;
+      margin: 0 auto 30px auto;
+      box-shadow: 0 0 30px rgba(239, 68, 68, 0.15);
+    }
+
+    .logout-card h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .logout-card p {
+      color: #94a3b8;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    /* Static Backup Anchor Route Link */
+    .btn-return-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      padding: 12px 28px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 12px;
+      text-decoration: none !important;
+      transition: all 0.2s ease;
+    }
+
+    .btn-return-home:hover {
+      background: #ffffff;
+      color: #0b0f19;
+      transform: translateY(-2px);
+    }
+
+    /* Fluid Progress Redirect Metronome Indicator bar */
+    .redirect-progress-bar {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 9999px;
+      margin-top: 40px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .redirect-progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to right, #0ea5e9, #6366f1);
+      animation: shrinkProgress 5s linear forwards;
+      transform-origin: left;
+    }
+
+    @keyframes zoomInUp {
+      from { opacity: 0; transform: scale(0.95) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes shrinkProgress {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+  </style>
+</head>
+<body>
+
+  {% include "insurance/navbar.html" %}
+
+  <main class="logout-wrapper">
+    <div class="logout-card">
+      
+      <!-- Interactive Status Marker Header -->
+      <div class="logout-icon-glow">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </div>
+
+      <h2>Securely Logged Out</h2>
+      <p>Thank you for using the Insurance Management System. Your active terminal session was successfully terminated.</p>
+
+      <!-- Back-Link Action -->
+      <a href="/" class="btn-return-home">
+        Return Home Instantly <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+      <!-- Visual Contextual Timer Grid Layout Line -->
+      <div class="redirect-progress-bar" title="Redirecting to landing base..."></div>
+
+    </div>
+  </main>
+
+  {% include "insurance/footer.html" %}
+
+</body>
+</html>

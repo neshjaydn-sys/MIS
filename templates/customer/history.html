@@ -1,0 +1,198 @@
+{% extends 'customer/customerbase.html' %}
+{% block content %}
+{% load static %}
+
+<head>
+  <!-- Google Fonts for Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style media="screen">
+    /* Core Layout & Font Override */
+    .history-container {
+      font-family: 'Inter', sans-serif;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Modern Card Layout */
+    .table-card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -1px rgb(0 0 0 / 0.02);
+      overflow: hidden;
+    }
+
+    .card-header-custom {
+      background-color: #ffffff;
+      padding: 24px 32px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .card-header-custom h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .card-header-custom p {
+      font-size: 0.875rem;
+      color: #64748b;
+      margin: 4px 0 0 0;
+    }
+
+    /* Responsive, Modern Table Design */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .modern-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .modern-table th {
+      background-color: #f8fafc;
+      padding: 16px 32px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .modern-table td {
+      padding: 20px 32px;
+      font-size: 0.95rem;
+      color: #334155;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    .modern-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .modern-table tbody tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    /* Typography Utilities within Table */
+    .policy-name {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .date-text {
+      color: #475569;
+    }
+
+    /* Contextual Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      text-transform: capitalize;
+    }
+
+    /* Dynamic classes mapped via lowercasing string status */
+    .badge-approved, .badge-active {
+      background-color: #dcfce7;
+      color: #15803d;
+    }
+
+    .badge-pending {
+      background-color: #fef3c7;
+      color: #b45309;
+    }
+
+    .badge-rejected, .badge-expired {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* Fallback generic badge if state matches nothing else */
+    .badge-default {
+      background-color: #f1f5f9;
+      color: #475569;
+    }
+
+    /* Empty state styling */
+    .empty-state {
+      padding: 48px;
+      text-align: center;
+      color: #64748b;
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+
+<div class="history-container">
+  <div class="table-card">
+    
+    <div class="card-header-custom">
+      <h3>Policy Application History</h3>
+      <p>Review and monitor the status of your insurance policy submissions.</p>
+    </div>
+
+    <div class="table-responsive">
+      <table class="modern-table">
+        <thead>
+          <tr>
+            <th style="width: 100px;">S No.</th>
+            <th>Policy Name</th>
+            <th>Applied Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in policies %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><span class="policy-name">{{ t.Policy }}</span></td>
+            <td><span class="date-text">{{ t.creation_date|date:"M d, Y" }}</span></td>
+            <td>
+              <!-- Dynamic badge selection based on logic values -->
+              {% if t.status == 'Approved' or t.status == 'Active' %}
+                <span class="badge badge-approved">{{ t.status }}</span>
+              {% elif t.status == 'Pending' %}
+                <span class="badge badge-pending">{{ t.status }}</span>
+              {% elif t.status == 'Rejected' %}
+                <span class="badge badge-rejected">{{ t.status }}</span>
+              {% else %}
+                <span class="badge badge-default">{{ t.status }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4" class="empty-state">
+              <i class="fas fa-folder-open"></i>
+              <p>No insurance applications found in your account history.</p>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+{% endblock content %}

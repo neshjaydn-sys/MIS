@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+{% load widget_tweaks %}
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>SecureShield Matrix | Access Authentication Portal</title>
+  
+  <!-- Modern Fonts & Icons Packs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style media="screen">
+    /* --- Auth System Color Tokens --- */
+    :root {
+      --bg-base: #060913;
+      --bg-surface: rgba(15, 23, 42, 0.65);
+      --border-glow: rgba(56, 189, 248, 0.15);
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #6366f1;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-base);
+      /* Balanced dark visual gradient to handle structural depth without breaking links */
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 90% 80%, rgba(56, 189, 248, 0.06) 0%, transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Target Layout Optimization Engine */
+    .viewport-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    /* Premium Glassmorphic Credential Panel Card */
+    .log-form {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      animation: formEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Bold Header Structural Panel Frame */
+    .form-header {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 41, 59, 0.4) 100%);
+      padding: 30px 35px 20px 35px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      text-align: center;
+    }
+
+    .form-header h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff 0%, var(--text-muted) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .form-header p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Form Execution Canvas Layout Area */
+    .log-form form {
+      padding: 35px;
+    }
+
+    .form-group-custom {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .form-group-custom i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      transition: color 0.2s ease;
+      pointer-events: none;
+    }
+
+    /* Clean Modern Input Form Fields fields managed via widget_tweaks */
+    .form-group-custom .form-control {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px 16px 14px 48px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .form-group-custom .form-control::placeholder {
+      color: #64748b;
+    }
+
+    .form-group-custom .form-control:focus {
+      border-color: var(--accent-cyan);
+      background: rgba(15, 23, 42, 0.8);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+    }
+
+    /* Synchronized Input Status Highlight Focus Framework */
+    .form-group-custom .form-control:focus + i {
+      color: var(--accent-cyan);
+    }
+
+    /* Cybernetic Identity Verification Submission Switch Button */
+    .btn-submit-action {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-indigo) 100%);
+      border: none;
+      padding: 14px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-submit-action:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(99, 102, 241, 0.35);
+      filter: brightness(1.1);
+    }
+
+    .btn-submit-action:active {
+      transform: translateY(1px);
+    }
+
+    /* Framework Form-Wide Alert Messages UI */
+    .form-errors {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.2);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      color: #f43f5e;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @keyframes formEntrance {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Global Application Hub Navigation -->
+  {% include "insurance/navbar.html" %}
+
+  <!-- Core Flexible Content Centering Viewport -->
+  <div class="viewport-wrapper">
+    <div class="log-form">
+      
+      <!-- Panel Header Metadata Context -->
+      <div class="form-header">
+        <h2>Gatekeeper Portal</h2>
+        <p>Input credentials to synchronize operational control matrices</p>
+      </div>
+
+      <!-- Authentication Logic Action Pipeline Execution Block -->
+      <form method="post" autocomplete="off">
+        {% csrf_token %}
+
+        <!-- Error feedback hook to present dynamic server structural field errors -->
+        {% if form.non_field_errors %}
+        <div class="form-errors">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>{{ form.non_field_errors|striptags }}</span>
+        </div>
+        {% endif %}
+
+        <!-- Username Track Container Frame Component -->
+        <div class="form-group-custom">
+          {% render_field form.username class="form-control" placeholder="Username" autocomplete="username" %}
+          <i class="fa-solid fa-user-gear"></i>
+        </div>
+
+        <!-- Password Track Container Frame Component -->
+        <div class="form-group-custom">
+          {% render_field form.password class="form-control" placeholder="Password" autocomplete="current-password" %}
+          <i class="fa-solid fa-key"></i>
+        </div>
+
+        <!-- Submission Trigger Vector Switch -->
+        <button type="submit" class="btn-submit-action">
+          <span>Sign In to System</span>
+          <i class="fa-solid fa-arrow-right-to-bracket"></i>
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Bottom System Footer Tracking Node -->
+  {% include "insurance/footer.html" %}
+
+</body>
+</html>

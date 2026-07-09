@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Insurance Management System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #0ea5e9;
+      --primary-glow: rgba(14, 165, 233, 0.15);
+      --dark-slate: #0f172a;
+      --text-muted: #64748b;
+      --glass-bg: rgba(255, 255, 255, 0.75);
+      --glass-border: rgba(226, 232, 240, 0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--dark-slate);
+      background-color: #0b0f19; /* Dark premium backdrop style */
+      background-image: 
+        radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 10% 70%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* --- Modern Responsive Flashy Hero Section --- */
+    .hero-banner {
+      position: relative;
+      background-image: 
+        linear-gradient(to bottom, rgba(11, 15, 25, 0.7) 0%, #0b0f19 100%), 
+        url('{% static "image/homepage.jpg" %}');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 75vh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      z-index: 2;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      padding: 6px 16px;
+      border-radius: 9999px;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    /* Dynamic Gradient Text effect */
+    .hero-content h1 span {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content .hero-subtitle {
+      font-size: 1.2rem;
+      color: #94a3b8;
+      max-width: 600px;
+      margin: 0 auto 35px auto;
+      line-height: 1.6;
+    }
+
+    /* Primary Interactive Buttons */
+    .hero-btn-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-flashy {
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-flashy-primary {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(14, 165, 233, 0.4);
+    }
+
+    .btn-flashy-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(14, 165, 233, 0.6);
+    }
+
+    .btn-flashy-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-flashy-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* --- Feature Cards Section --- */
+    .features-section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .feature-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 40px 30px;
+      border-radius: 20px;
+      color: #ffffff;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(14, 165, 233, 0.4);
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.1);
+    }
+
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(14, 165, 233, 0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.5rem;
+      margin-bottom: 24px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .feature-card p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* --- Refined Modern Quote Container --- */
+    .quote-container {
+      background: #0f172a;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 80px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .quote-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .quote-text {
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #f8fafc;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .quote-author {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Entry Keyframe Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive Tweaks */
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .hero-banner {
+        min-height: 65vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  {% include "insurance/navbar.html" %}
+
+  <section class="hero-banner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-bolt"></i> Next-Gen Coverage Protection
+      </div>
+      <h1>Secure Your Assets with <span>Smart Automation</span></h1>
+      <p class="hero-subtitle">
+        Explore flexible, modern coverage built to safeguard your lifestyle, protect families, and nurture future milestones cleanly.
+      </p>
+      <div class="hero-btn-group">
+        <a href="/customer/apply-policy" class="btn-flashy btn-flashy-primary">Explore Policies <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="/aboutus" class="btn-flashy btn-flashy-secondary">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <h3>Instant Protection</h3>
+      <p>Submit customized coverage proposals instantly and track your application approval state in real-time.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+      <h3>Future Investment</h3>
+      <p>Accumulate clean policy capital assets that grow securely over time alongside active family protection.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+      <h3>Direct Ticket Support</h3>
+      <p>Have general structural policy inquiries? Ask an account support administrator directly inside your client dashboard.</p>
+    </div>
+  </section>
+
+  <main class="quote-container">
+    <div class="quote-wrapper">
+      <p class="quote-text">
+        "Whole life does two things for you: Protects your family and allows you to save for your future."
+      </p>
+      <p class="quote-author">— Dinara</p>
+    </div>
+  </main>
+
+  {% include "insurance/footer.html" %}
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+{% extends 'customer/customerbase.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+
+<!-- Standardized Assets -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+
+<style>
+  body {
+    background-color: #0b0f19; /* Dark Premium System Canvas background */
+    background-image: 
+      radial-gradient(circle at 50% -20%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 10% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+    color: #f8fafc;
+    min-height: 100vh;
+  }
+
+  /* --- Translucent Hero Header Configuration --- */
+  .dashboard-header {
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 40px;
+    border-radius: 24px;
+    margin: 35px 0;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dashboard-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(to bottom, #0ea5e9, #6366f1);
+  }
+
+  .dashboard-header h2 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+
+  .dashboard-header h2 span {
+    background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .dashboard-header p {
+    color: #94a3b8;
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  /* --- Premium Neon Glass Analytics Cards --- */
+  .dashboard-card {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  }
+
+  .dashboard-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .dashboard-card .card-body {
+    padding: 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .dashboard-card h6 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    margin: 0;
+  }
+
+  .dashboard-card h2 {
+    margin-top: 14px;
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+  }
+
+  /* Structural Giant Watermark Vector Icons */
+  .dashboard-card i.watermark-icon {
+    position: absolute;
+    right: -10px;
+    bottom: -10px;
+    font-size: 90px;
+    transition: all 0.4s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Individual card glowing accent modifiers */
+  .glow-blue:hover { box-shadow: 0 15px 30px rgba(14, 165, 233, 0.15); border-color: rgba(14, 165, 233, 0.4); }
+  .glow-blue i.watermark-icon { color: rgba(14, 165, 233, 0.06); }
+  .glow-blue:hover i.watermark-icon { color: rgba(14, 165, 233, 0.12); transform: scale(1.05); }
+  .glow-blue .card-footer-link { color: #38bdf8; }
+
+  .glow-green:hover { box-shadow: 0 15px 30px rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); }
+  .glow-green i.watermark-icon { color: rgba(16, 185, 129, 0.06); }
+  .glow-green:hover i.watermark-icon { color: rgba(16, 185, 129, 0.12); transform: scale(1.05); }
+  .glow-green .card-footer-link { color: #34d399; }
+
+  .glow-orange:hover { box-shadow: 0 15px 30px rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.4); }
+  .glow-orange i.watermark-icon { color: rgba(245, 158, 11, 0.06); }
+  .glow-orange:hover i.watermark-icon { color: rgba(245, 158, 11, 0.12); transform: scale(1.05); }
+  .glow-orange .card-footer-link { color: #fbbf24; }
+
+  .glow-red:hover { box-shadow: 0 15px 30px rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.4); }
+  .glow-red i.watermark-icon { color: rgba(239, 68, 68, 0.06); }
+  .glow-red:hover i.watermark-icon { color: rgba(239, 68, 68, 0.12); transform: scale(1.05); }
+  .glow-red .card-footer-link { color: #f87171; }
+
+  /* Smooth Footer Action Links */
+  .card-footer-link {
+    margin-top: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none !important;
+    transition: gap 0.2s ease;
+  }
+
+  .dashboard-card:hover .card-footer-link {
+    gap: 12px; /* Pulls indicator arrow out dynamically on card hover */
+  }
+
+  @media(max-width:768px) {
+    .dashboard-header {
+      padding: 30px 20px;
+    }
+    .dashboard-header::before {
+      width: 100%;
+      height: 6px;
+    }
+  }
+</style>
+
+<div class="container py-4">
+
+  <!-- Header Banner Section Element -->
+  <div class="dashboard-header">
+    <h2>Welcome Back, <span>{{ customer.get_name }}</span></h2>
+    <p>Monitor your active insurance policy records, check pending queries, and discover coverage options.</p>
+  </div>
+
+  <!-- Cards Grid Context Wrapper -->
+  <div class="row g-4">
+
+    <!-- Card Entry: Available Policies -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card dashboard-card glow-blue">
+        <div class="card-body">
+          <i class="fa-solid fa-file-contract watermark-icon"></i>
+          <h6>Available Policies</h6>
+          <h2>{{ available_policy }}</h2>
+          <a href="apply-policy" class="card-footer-link">
+            Explore Options <i class="fa-solid fa-arrow-right fa-xs"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Entry: Applied Records -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card dashboard-card glow-green">
+        <div class="card-body">
+          <!-- Replaced broken fa-shield-check icon -->
+          <i class="fa-solid fa-shield-halved watermark-icon"></i>
+          <h6>Applied Policies</h6>
+          <h2>{{ applied_policy }}</h2>
+          <a href="history" class="card-footer-link">
+            Track Coverage <i class="fa-solid fa-arrow-right fa-xs"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Entry: System Clusters Categories -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card dashboard-card glow-orange">
+        <div class="card-body">
+          <i class="fa-solid fa-layer-group watermark-icon"></i>
+          <h6>Policy Categories</h6>
+          <h2>{{ total_category }}</h2>
+          <a href="/" class="card-footer-link">
+            Browse Matrices <i class="fa-solid fa-arrow-right fa-xs"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Entry: Customer Support Interactions -->
+    <div class="col-lg-3 col-md-6">
+      <div class="card dashboard-card glow-red">
+        <div class="card-body">
+          <i class="fa-solid fa-comments watermark-icon"></i>
+          <h6>Questions Asked</h6>
+          <h2>{{ total_question }}</h2>
+          <a href="question-history" class="card-footer-link">
+            Review Responses <i class="fa-solid fa-arrow-right fa-xs"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock content %}

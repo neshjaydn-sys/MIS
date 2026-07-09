@@ -1,0 +1,146 @@
+{% extends 'insurance/adminbase.html' %}
+{% load widget_tweaks %}
+{% block content %}
+
+<head>
+  <!-- Vector Icon Packs for administrative workflow actions -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style media="screen">
+    /* Isolated layout wrapper preventing structural content bleed */
+    .form-wrapper-container {
+      margin-top: 50px;
+      margin-bottom: 60px;
+      padding: 0 15px;
+      animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Centralized Glassmorphic Panel Structure */
+    .form-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 45px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-card h3 {
+      color: #ffffff;
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .form-card h3 span {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .form-subtitle {
+      color: #64748b;
+      font-size: 0.95rem;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    /* Structured Field Labels */
+    .form-card label {
+      color: #94a3b8;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    /* Modern Styled Input Elements Override */
+    .form-card .form-control {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.4) !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 12px !important;
+      padding: 14px 18px !important;
+      color: #ffffff !important;
+      font-size: 0.95rem !important;
+      margin-bottom: 24px !important;
+      box-sizing: border-box;
+      transition: all 0.3s ease !important;
+    }
+
+    /* Flashy Focus Glow State */
+    .form-card .form-control:focus {
+      outline: none !important;
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.25) !important;
+      background: rgba(15, 23, 42, 0.6) !important;
+    }
+
+    /* Premium Submission Action Button */
+    .btn-submit-flashy {
+      width: 100%;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(14, 165, 233, 0.3);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 5px;
+    }
+
+    .btn-submit-flashy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(14, 165, 233, 0.5);
+    }
+
+    .btn-submit-flashy:active {
+      transform: translateY(0);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<div class="container form-wrapper-container">
+  <div class="form-card">
+    
+    <h3>Initialize <span>New Category</span></h3>
+    <p class="form-subtitle">Create a brand new classification branch to group upcoming insurance policy metrics.</p>
+
+    <form method="POST" autocomplete="off">
+      {% csrf_token %}
+      
+      <div class="form-group">
+        <label for="id_category_name">
+          <i class="fa-solid fa-folder-plus fa-xs mr-1" style="color: #38bdf8;"></i> Category Name
+        </label>
+        {% render_field categoryForm.category_name class="form-control" placeholder="e.g., Commercial Liability, Health Core" %}
+      </div>
+
+      <button type="submit" class="btn-submit-flashy">
+        <i class="fa-solid fa-plus-circle"></i> Create Category
+      </button>
+    </form>
+
+  </div>
+</div>
+
+{% endblock content %}

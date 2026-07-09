@@ -1,0 +1,193 @@
+{% extends 'insurance/adminbase.html' %}
+{% block content %}
+{% load static %}
+
+<head>
+  <!-- Modern FontAwesome Vectors for Action Buttons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style media="screen">
+    /* Prevent sidebar structural bleed-through */
+    .table-panel-container {
+      margin-top: 40px;
+      margin-bottom: 60px;
+      animation: fadeInUp 0.5s ease-out;
+    }
+
+    /* Modern Minimalist Glass Card Container */
+    .custom-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .custom-card-header {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .custom-card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Premium Sleek Table Structure */
+    .modern-table {
+      margin-bottom: 0;
+      background: transparent;
+    }
+
+    .modern-table thead th {
+      background: rgba(15, 23, 42, 0.4);
+      color: #94a3b8;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px;
+    }
+
+    .modern-table tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: background 0.2s ease;
+    }
+
+    .modern-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.02) !important;
+    }
+
+    .modern-table tbody td {
+      color: #e2e8f0;
+      padding: 16px;
+      vertical-align: middle;
+      font-size: 0.95rem;
+    }
+
+    /* Rounded Avatar Frame Layout */
+    .avatar-frame {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(14, 165, 233, 0.3);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Clean Action Buttons Design */
+    .action-btn {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      color: #ffffff !important;
+      text-decoration: none !important;
+    }
+
+    .btn-edit-custom {
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(14, 165, 233, 0.4);
+      color: #38bdf8 !important;
+    }
+
+    .btn-edit-custom:hover {
+      background: #0ea5e9;
+      color: #ffffff !important;
+    }
+
+    .btn-delete-custom {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #f87171 !important;
+    }
+
+    .btn-delete-custom:hover {
+      background: #ef4444;
+      color: #ffffff !important;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<div class="container table-panel-container">
+  <div class="custom-card">
+    
+    <div class="custom-card-header">
+      <h2 class="custom-card-title">
+        <i class="fa-solid fa-users-gear"></i> Registered System Customers
+      </h2>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table modern-table" id="dev-table">
+        <thead>
+          <tr>
+            <th>Profile</th>
+            <th>Name</th>
+            <th>Mobile Info</th>
+            <th>Registered Address</th>
+            <th class="text-center">Modify</th>
+            <th class="text-center">Remove</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in customers %}
+          <tr>
+            <!-- Profile Thumbnail Field Layer -->
+            <td>
+              {% if t.profile_pic %}
+                <img src="{{ t.profile_pic.url }}" alt="{{ t.get_name }}" class="avatar-frame" />
+              {% else %}
+                <img src="{% static 'image/default-avatar.png' %}" alt="Default Avatar" class="avatar-frame" />
+              {% endif %}
+            </td>
+            
+            <td class="font-weight-bold">{{ t.get_name }}</td>
+            <td><i class="fa-solid fa-phone fa-xs text-muted mr-1"></i> {{ t.mobile }}</td>
+            <td><i class="fa-solid fa-location-dot fa-xs text-muted mr-1"></i> {{ t.address }}</td>
+            
+            <!-- Context Action Execution Controls -->
+            <td class="text-center">
+              <a class="action-btn btn-edit-custom" href="{% url 'update-customer' t.id %}" title="Update Customer Details">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </a>
+            </td>
+            <td class="text-center">
+              <a class="action-btn btn-delete-custom" href="{% url 'delete-customer' t.id %}" title="Delete Customer Profile" onclick="return confirm('Are you certain you want to remove this client?');">
+                <i class="fa-solid fa-trash-can"></i>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" class="text-center text-muted py-5">
+              <i class="fa-solid fa-folder-open fa-2x mb-3 d-block"></i>
+              No active customer accounts registered in system base.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+{% endblock content %}

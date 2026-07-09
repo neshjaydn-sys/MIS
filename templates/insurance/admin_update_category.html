@@ -1,0 +1,182 @@
+{% extends 'insurance/adminbase.html' %}
+{% block content %}
+{% load static %}
+
+<head>
+  <!-- Vector Icon Packs for modern asset representation -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style media="screen">
+    /* Content Layout wrapper ensuring absolute isolated framing */
+    .dashboard-container {
+      margin-top: 40px;
+      margin-bottom: 60px;
+      padding: 0 30px;
+      animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Premium Frosted Glass Panel Frame */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Clean Matrix Header Layout Structure */
+    .panel-header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 15px;
+    }
+
+    .panel-header-title {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-header-title span {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Modern Minimalist Responsive Grid Table Styles */
+    .custom-glass-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .custom-glass-table th {
+      color: #94a3b8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 16px 20px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .custom-glass-table td {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      vertical-align: middle;
+    }
+
+    /* Subtle row highlight glow during cursor hovering tracking vectors */
+    .custom-glass-table tbody tr {
+      transition: background-color 0.2s ease;
+    }
+
+    .custom-glass-table tbody tr:hover {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    /* High-End Micro Badge for Serial Keys */
+    .serial-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-family: monospace;
+      color: #94a3b8;
+    }
+
+    /* Flashy Interactive Management Button Trigger */
+    .btn-edit-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(14, 165, 233, 0.2);
+      border-radius: 10px;
+      color: #38bdf8;
+      text-decoration: none !important;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-edit-action:hover {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      color: #ffffff;
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<div class="container dashboard-container">
+  <div class="glass-panel">
+    
+    <!-- Matrix Dashboard Header Segment -->
+    <div class="panel-header-flex">
+      <h2 class="panel-header-title">
+        <i class="fa-solid fa-folder-tree mr-2" style="color: #38bdf8;"></i> Manage <span>Insurance Categories</span>
+      </h2>
+    </div>
+
+    <!-- Responsive Matrix Frame Container -->
+    <div class="table-responsive" style="overflow-x: auto;">
+      <table class="custom-glass-table">
+        <thead>
+          <tr>
+            <th>Serial No.</th>
+            <th>Category Name</th>
+            <th>Creation Date</th>
+            <th style="text-align: right;">Modify Category</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in categories %}
+          <tr>
+            <td>
+              <span class="serial-badge">#{{ forloop.counter|stringformat:"02d" }}</span>
+            </td>
+            <td style="font-weight: 600; color: #ffffff;">
+              {{ t.category_name }}
+            </td>
+            <td>
+              <i class="fa-regular fa-calendar-days text-muted mr-1" style="font-size: 0.85rem; color: #64748b;"></i> 
+              {{ t.creation_date }}
+            </td>
+            <td style="text-align: right;">
+              <a class="btn-edit-action" href="{% url 'update-category' t.id %}" title="Modify parameters for {{ t.category_name }}">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4" style="text-align: center; color: #64748b; padding: 40px 0;">
+              <i class="fa-solid fa-folder-open fa-2x mb-2" style="display: block; opacity: 0.5;"></i>
+              No insurance categories are currently initialized within the database schema.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+{% endblock content %}

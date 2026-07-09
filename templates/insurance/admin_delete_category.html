@@ -1,0 +1,200 @@
+{% extends 'insurance/adminbase.html' %}
+{% block content %}
+{% load static %}
+
+<head>
+  <!-- Modern Vector Icon Packs for administrative interactions -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style media="screen">
+    /* Core content container wrapper */
+    .dashboard-wrapper {
+      margin-top: 40px;
+      margin-bottom: 60px;
+      padding: 0 15px;
+      animation: fadeInTable 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Glassmorphic Panel Structure for Destructive Tasks */
+    .management-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(239, 68, 68, 0.15); /* Soft red indicator border */
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+
+    /* Distinct Card Header Panel */
+    .card-header-destructive {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.15) 0%, rgba(15, 23, 42, 0) 100%);
+      padding: 24px 30px;
+      border-bottom: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    .card-header-destructive h3 {
+      color: #ffffff;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-header-destructive h3 span {
+      color: #ef4444; /* Alert Text accent */
+    }
+
+    .card-header-destructive p {
+      color: #64748b;
+      font-size: 0.88rem;
+      margin: 6px 0 0 0;
+    }
+
+    /* Responsive Premium Table Framework Overrides */
+    .table-responsive-custom {
+      padding: 10px 20px 20px 20px;
+      overflow-x: auto;
+    }
+
+    .custom-dashboard-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px; /* Dynamic spacing between table elements */
+    }
+
+    .custom-dashboard-table th {
+      color: #94a3b8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 16px 20px;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .custom-dashboard-table tbody tr {
+      background: rgba(30, 41, 59, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .custom-dashboard-table tbody tr:hover {
+      background: rgba(30, 41, 59, 0.6);
+      transform: scale(1.002);
+    }
+
+    .custom-dashboard-table td {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      padding: 16px 20px;
+      vertical-align: middle;
+      border-top: 1px solid rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    /* Rounded outer edges for table items */
+    .custom-dashboard-table tbody tr td:first-child {
+      border-left: 1px solid rgba(255, 255, 255, 0.02);
+      border-radius: 10px 0 0 10px;
+    }
+    .custom-dashboard-table tbody tr td:last-child {
+      border-right: 1px solid rgba(255, 255, 255, 0.02);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .serial-badge {
+      background: rgba(255, 255, 255, 0.06);
+      color: #94a3b8;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    /* Sharp Red Destructive Purge Button */
+    .btn-action-delete {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+      padding: 10px 14px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-action-delete:hover {
+      background: #ef4444;
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+      transform: translateY(-1px);
+    }
+
+    @keyframes fadeInTable {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<div class="container dashboard-wrapper">
+  <div class="management-card">
+    
+    <!-- Header Flagged with Warning Context Metrics -->
+    <div class="card-header-destructive">
+      <h3>
+        <i class="fa-solid fa-triangle-exclamation"></i> 
+        System Administration: <span>Delete Category Branches</span>
+      </h3>
+      <p>Permanently remove system policy classifications. Review database hooks before triggering an unrecoverable drop.</p>
+    </div>
+
+    <!-- Scrollable Overflow Container for Clean Desktop Presentation -->
+    <div class="table-responsive-custom">
+      <table class="custom-dashboard-table">
+        <thead>
+          <tr>
+            <th style="width: 120px;">Serial No.</th>
+            <th>Category Name</th>
+            <th>Creation Date</th>
+            <th style="width: 140px; text-align: center;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in categories %}
+          <tr>
+            <td>
+              <span class="serial-badge"># {{ forloop.counter }}</span>
+            </td>
+            <td class="fw-bold text-white">
+              {{ t.category_name }}
+            </td>
+            <td>
+              <i class="fa-regular fa-calendar-days text-muted me-2"></i>{{ t.creation_date }}
+            </td>
+            <td style="text-align: center;">
+              <a class="btn btn-action-delete" href="{% url 'delete-category' t.id %}" title="Permanently Delete Category">
+                <i class="fa-solid fa-trash-can"></i>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4" class="text-center py-5" style="color: #64748b;">
+              <i class="fa-solid fa-folder-open fa-2xl mb-3 d-block"></i>
+              No categories have been created in the database framework yet.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+{% endblock content %}

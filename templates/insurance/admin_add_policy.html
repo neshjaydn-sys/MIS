@@ -1,0 +1,174 @@
+{% extends 'insurance/adminbase.html' %}
+{% load widget_tweaks %}
+{% block content %}
+
+<head>
+  <!-- Vector Icon Packs for crisp form field descriptors -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style media="screen">
+    /* Core template wrapper ensuring safe layout anchoring */
+    .form-wrapper-container {
+      margin-top: 50px;
+      margin-bottom: 60px;
+      padding: 0 15px;
+      animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Central Glassmorphic Dashboard Card Block */
+    .form-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 45px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .form-card h3 {
+      color: #ffffff;
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .form-card h3 span {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .form-subtitle {
+      color: #64748b;
+      font-size: 0.95rem;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    /* Structured Field Labels */
+    .form-card label {
+      color: #94a3b8;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    /* Modern Styled Input & Select Elements Override */
+    .form-card select,
+    .form-card input[type=text],
+    .form-card input[type=number],
+    .form-card .form-control {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.4) !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 12px !important;
+      padding: 14px 18px !important;
+      color: #ffffff !important;
+      font-size: 0.95rem !important;
+      margin-bottom: 24px !important;
+      box-sizing: border-box;
+      transition: all 0.3s ease !important;
+    }
+
+    /* Flashy Focus Glow Rings */
+    .form-card select:focus,
+    .form-card input:focus,
+    .form-card .form-control:focus {
+      outline: none !important;
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.25) !important;
+      background: rgba(15, 23, 42, 0.6) !important;
+    }
+
+    /* Premium Submission Action Button */
+    .btn-submit-flashy {
+      width: 100%;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(14, 165, 233, 0.3);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-submit-flashy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(14, 165, 233, 0.5);
+    }
+
+    .btn-submit-flashy:active {
+      transform: translateY(0);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<div class="container form-wrapper-container">
+  <div class="form-card">
+    
+    <h3>Create <span>Insurance Policy</span></h3>
+    <p class="form-subtitle">Provision a new insurance program package with custom financial and duration structures.</p>
+
+    <form method="POST" autocomplete="off">
+      {% csrf_token %}
+      
+      <!-- Category Selection Vector -->
+      <label for="id_category">
+        <i class="fa-solid fa-folder-tree fa-xs mr-1" style="color: #38bdf8;"></i> Policy Category
+      </label>
+      {% render_field policyForm.category class="form-control" %}
+
+      <!-- Policy Description String Name -->
+      <label for="id_policy_name">
+        <i class="fa-solid fa-file-signature fa-xs mr-1"></i> Policy Name
+      </label>
+      {% render_field policyForm.policy_name class="form-control" placeholder="e.g., Premium Shield Umbrella" %}
+
+      <!-- Side-by-Side Financial Layout Parameters -->
+      <div class="row">
+        <div class="col-md-6">
+          <label for="id_sum_assurance"><i class="fa-solid fa-vault fa-xs mr-1"></i> Sum Assurance</label>
+          {% render_field policyForm.sum_assurance class="form-control" placeholder="e.g., 500000" %}
+        </div>
+        <div class="col-md-6">
+          <label for="id_premium"><i class="fa-solid fa-money-bill-wave fa-xs mr-1"></i> Premium Cost</label>
+          {% render_field policyForm.premium class="form-control" placeholder="e.g., 1200" %}
+        </div>
+      </div>
+
+      <!-- Policy Lifespan Metric Tenure -->
+      <label for="id_tenure">
+        <i class="fa-solid fa-calendar-clock fa-xs mr-1"></i> Tenure Duration (Months)
+      </label>
+      {% render_field policyForm.tenure class="form-control" placeholder="e.g., 24" %}
+
+      <button type="submit" class="btn-submit-flashy">
+        <i class="fa-solid fa-shield-plus"></i> Initialize Policy
+      </button>
+    </form>
+
+  </div>
+</div>
+
+{% endblock content %}

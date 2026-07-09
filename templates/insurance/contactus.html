@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Send Feedback | Insurance Management System</title>
+
+  <!-- Google Fonts & Modern Vector Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style media="screen">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b0f19; /* Standardized Dark UI Canvas */
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      margin: 0;
+    }
+
+    /* Main Grid Frame Layout */
+    .feedback-wrapper {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    /* High-End Dark Glass Card Panel */
+    .feedback-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 45px;
+      max-width: 650px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Styled Micro Badge Header */
+    .feedback-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: #10b981;
+      padding: 8px 20px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+    }
+
+    .feedback-card h3 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px 0;
+    }
+
+    .feedback-subtitle {
+      color: #64748b;
+      font-size: 0.95rem;
+      margin-bottom: 35px;
+    }
+
+    /* --- Dynamic Injection Styles for Django's form.as_p output --- */
+    .django-form-container p {
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .django-form-container label {
+      color: #94a3b8;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* Target inputs and textareas rendered natively by Django form elements */
+    .django-form-container input[type=text],
+    .django-form-container input[type=email],
+    .django-form-container textarea,
+    .django-form-container select {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: #ffffff;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+    }
+
+    .django-form-container input:focus,
+    .django-form-container textarea:focus {
+      outline: none;
+      border-color: #10b981;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    /* Premium Submission Action Button */
+    .btn-submit-flashy {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-submit-flashy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+    }
+
+    .btn-submit-flashy:active {
+      transform: translateY(0);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  {% include "insurance/navbar.html" %}
+
+  <main class="feedback-wrapper">
+    <div class="feedback-card">
+      
+      <!-- Styled Heading Badge -->
+      <center>
+        <div class="feedback-badge">
+          <i class="fa-solid fa-comments"></i> User Experience
+        </div>
+        <h3>Send Us Your <span>Valuable Feedback</span></h3>
+        <p class="feedback-subtitle">Your insights directly shape our roadmap vectors. Drop your thoughts below.</p>
+      </center>
+
+      <form method="POST" autocomplete="off">
+        {% csrf_token %}
+        
+        <!-- Clean Context Target Container for Django fields -->
+        <div class="django-form-container">
+          {{ form.as_p }}
+        </div>
+
+        <button type="submit" class="btn-submit-flashy">
+          <i class="fa-solid fa-paper-plane"></i> Dispatch Message
+        </button>
+      </form>
+
+    </div>
+  </main>
+
+  {% include "insurance/footer.html" %}
+
+</body>
+
+</html>

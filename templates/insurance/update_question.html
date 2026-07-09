@@ -1,0 +1,157 @@
+{% extends 'insurance/adminbase.html' %}
+{% load widget_tweaks %}
+{% block content %}
+
+<head>
+  <!-- FontAwesome Icons for modern administrative styling -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style media="screen">
+    /* Wrapper styling ensuring safe alignment without breaking sidebar placement */
+    .form-wrapper-container {
+      margin-top: 50px;
+      margin-bottom: 60px;
+      animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Premium Sleek Dark Glass Card Structure */
+    .form-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 45px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .form-card h3 {
+      color: #ffffff;
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .form-card h3 span {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .form-subtitle {
+      color: #64748b;
+      font-size: 0.95rem;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    /* Structured Field Labels */
+    .form-card label {
+      color: #94a3b8;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    /* Modern Styled Input & Textarea Elements Override */
+    .form-card textarea,
+    .form-card input[type=text],
+    .form-card .form-control {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.4) !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 12px !important;
+      padding: 14px 18px !important;
+      color: #ffffff !important;
+      font-size: 0.95rem !important;
+      margin-bottom: 28px !important;
+      box-sizing: border-box;
+      transition: all 0.3s ease !important;
+    }
+
+    /* Flashy Ambient Focus State Glow */
+    .form-card textarea:focus,
+    .form-card input:focus,
+    .form-card .form-control:focus {
+      outline: none !important;
+      border-color: #f59e0b !important;
+      box-shadow: 0 0 15px rgba(245, 158, 11, 0.25) !important;
+      background: rgba(15, 23, 42, 0.6) !important;
+    }
+
+    /* Read-Only text adjustments (for displaying customer queries cleanly) */
+    .form-card textarea[readonly] {
+      background: rgba(15, 23, 42, 0.2) !important;
+      color: #cbd5e1 !important;
+      border-style: dashed !important;
+      cursor: not-allowed;
+    }
+
+    /* Flashy Dynamic Save Action Button */
+    .btn-submit-flashy {
+      width: 100%;
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #ffffff;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-submit-flashy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.5);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<div class="container form-wrapper-container">
+  <div class="form-card">
+    
+    <h3>Resolve <span>Customer Question</span></h3>
+    <p class="form-subtitle">Review user tickets and record official administrative context or responses below.</p>
+
+    <form method="post" autocomplete="off" enctype="multipart/form-data">
+      {% csrf_token %}
+      
+      <!-- Customer Ticket Display Panel -->
+      <label for="description">
+        <i class="fa-solid fa-clipboard-question fa-xs mr-1"></i> Customer Inquiry Description
+      </label>
+      {% render_field questionForm.description class="form-control" rows="4" placeholder="No description text provided." readonly="readonly" %}
+
+      <!-- Official Administrative Input Field (safely rendered using widget-tweaks) -->
+      <label for="admin_comment" style="color: #f59e0b;">
+        <i class="fa-solid fa-reply fa-xs mr-1"></i> Administrative Response / Comment
+      </label>
+      {% render_field questionForm.admin_comment class="form-control" rows="4" placeholder="Type your official analytical feedback or response to this customer here..." %}
+
+      <button type="submit" class="btn-submit-flashy">
+        <i class="fa-solid fa-paper-plane"></i> Dispatch Response
+      </button>
+    </form>
+
+  </div>
+</div>
+
+{% endblock content %}
